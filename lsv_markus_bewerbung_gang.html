@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LSV · Markus · Leader Bewerbung</title>
+<link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Bebas+Neue&family=Bangers&family=Russo+One&family=DM+Sans:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --y:    #FFD700;
+  --y2:   #FFEE44;
+  --y3:   #FFA500;
+  --burn: #8b3a00;
+  --bg:   #080806;
+  --bg2:  #0d0c09;
+  --card: #111009;
+  --bord: rgba(255,215,0,0.15);
+  --txt:  rgba(255,210,50,0.75);
+  --mut:  rgba(255,215,0,0.2);
+  --w:    #f5eedb;
+  --red:  #c0392b;
+}
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--txt);
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  overflow-x: hidden;
+  line-height: 1.6;
+  cursor: default;
+}
+
+/* ─── GRUNGE + NOISE OVERLAY ─── */
+body::before {
+  content:'';
+  position:fixed; inset:0; z-index:0; pointer-events:none;
+  background:
+    repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,0.04) 2px,rgba(0,0,0,0.04) 3px),
+    repeating-linear-gradient(90deg,transparent,transparent 40px,rgba(255,215,0,0.008) 40px,rgba(255,215,0,0.008) 41px);
+}
+
+/* ─── HERO ─── */
+.hero {
+  min-height: 100vh;
+  background: var(--bg2);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 40px 20px;
+}
+
+/* Huge diagonal spray paint shape */
+.hero::before {
+  content:'';
+  position:absolute; top:-10%; left:-8%;
+  width:52%; height:125%;
+  background: linear-gradient(135deg, var(--y) 0%, var(--y3) 60%, #cc7000 100%);
+  transform: skewX(-6deg) rotate(1deg);
+  transform-origin: top left;
+  z-index:0;
+  clip-path: polygon(0 0, 100% 3%, 95% 97%, 0 100%);
+}
+
+/* Graffiti cross-hatch pattern */
+.hero::after {
+  content:'';
+  position:absolute; inset:0;
+  background:
+    repeating-linear-gradient(
+      -42deg, transparent, transparent 10px,
+      rgba(0,0,0,0.03) 10px, rgba(0,0,0,0.03) 11px
+    ),
+    repeating-linear-gradient(
+      48deg, transparent, transparent 10px,
+      rgba(0,0,0,0.015) 10px, rgba(0,0,0,0.015) 11px
+    );
+  pointer-events:none; z-index:1;
+}
+
+/* Spray paint glow spots */
+.hero-glow {
+  position:absolute; z-index:0; pointer-events:none;
+}
+.hero-glow::before {
+  content:'';
+  position:absolute; right:-5%; top:20%;
+  width:420px; height:420px; border-radius:50%;
+  background: radial-gradient(circle, rgba(255,215,0,0.08) 0%, transparent 70%);
+}
+.hero-glow::after {
+  content:'';
+  position:absolute; right:15%; bottom:-10%;
+  width:280px; height:280px; border-radius:50%;
+  background: radial-gradient(circle, rgba(255,120,0,0.06) 0%, transparent 70%);
+}
+
+.hero-inner {
+  position:relative; z-index:10;
+  width:100%; max-width:1060px;
+  display:grid; grid-template-columns:1fr 1fr;
+  gap:40px; align-items:center;
+}
+
+/* ─── HERO LEFT ─── */
+.hl { padding:24px 10px 24px 38px; }
+
+.hl-tag {
+  font-family:'JetBrains Mono', monospace;
+  font-size:.58rem; letter-spacing:.3em;
+  text-transform:uppercase; color:rgba(0,0,0,0.45);
+  display:block; margin-bottom:10px;
+}
+
+.hl-gang {
+  font-family:'Bangers', cursive;
+  font-size: clamp(4rem, 10vw, 9.5rem);
+  color:#000; line-height:.82;
+  letter-spacing:.04em;
+  text-shadow: 4px 4px 0 rgba(0,0,0,0.25), 8px 8px 0 rgba(0,0,0,0.1);
+  transform: rotate(-1.5deg);
+  display: inline-block;
+}
+.hl-gang b {
+  display:block; color:var(--burn);
+  font-size:.48em; letter-spacing:.08em;
+  -webkit-text-stroke: 1px rgba(0,0,0,0.5);
+  transform: rotate(.8deg);
+  display: inline-block;
+  text-shadow: 3px 3px 0 rgba(0,0,0,0.35);
+}
+
+.hl-rule {
+  width:80px; height:4px;
+  background: linear-gradient(90deg, #000, rgba(0,0,0,0.2));
+  margin:22px 0;
+  transform:rotate(-1.5deg);
+  position:relative;
+}
+.hl-rule::after {
+  content:'';
+  position:absolute; left:85px; top:50%;
+  transform:translateY(-50%);
+  width:12px; height:12px;
+  background:#000; border-radius:50%;
+}
+
+.hl-sub {
+  font-family:'Bangers', cursive;
+  font-size:1.3rem; letter-spacing:.14em;
+  text-transform:uppercase; color:rgba(0,0,0,0.55);
+  transform:rotate(-.6deg); display:inline-block;
+}
+
+.hl-badge {
+  margin-top:20px;
+  display:inline-flex; align-items:center; gap:10px;
+  background:rgba(0,0,0,0.15);
+  padding:8px 16px;
+  border-top: 3px solid rgba(0,0,0,0.3);
+  transform: rotate(.4deg);
+}
+.hl-badge span {
+  font-family:'JetBrains Mono', monospace;
+  font-size:.54rem; letter-spacing:.14em;
+  text-transform:uppercase; color:rgba(0,0,0,0.5);
+}
+.hl-dot { width:6px; height:6px; border-radius:50%; background:rgba(0,0,0,0.4); }
+
+/* ─── HERO RIGHT ─── */
+.hr { padding:20px 20px 20px 52px; }
+
+.hr-eyebrow {
+  font-family:'JetBrains Mono', monospace;
+  font-size:.56rem; letter-spacing:.28em;
+  text-transform:uppercase; color:var(--y3);
+  display:block; margin-bottom:18px;
+}
+
+.hr-title {
+  font-family:'Bangers', cursive;
+  font-size: clamp(4rem, 10vw, 10rem);
+  color: var(--y);
+  line-height:.78;
+  letter-spacing:.04em;
+  text-shadow:
+    3px 3px 0 rgba(0,0,0,0.7),
+    6px 6px 0 rgba(0,0,0,0.35),
+    0 0 80px rgba(255,215,0,0.2),
+    0 0 160px rgba(255,140,0,0.1);
+  transform: rotate(-.8deg);
+  display: inline-block;
+}
+.hr-title em {
+  font-style:normal; display:block;
+  color: var(--w); font-size:.34em;
+  letter-spacing:.15em; margin-top:10px;
+  font-family:'JetBrains Mono', monospace;
+  text-shadow: 2px 2px 0 rgba(0,0,0,0.5);
+}
+
+.hr-infos { margin-top:36px; display:flex; flex-direction:column; gap:5px; }
+.hri {
+  font-size:.8rem; color:rgba(255,210,50,0.5);
+  display:flex; gap:8px; align-items:baseline;
+  padding:3px 0;
+  border-bottom: 1px dashed rgba(255,215,0,0.06);
+}
+.hri strong { color:var(--w); font-size:.86rem; font-weight:500; }
+
+/* ─── NAV ─── */
+nav {
+  position:sticky; top:0; z-index:999;
+  background: var(--y);
+  border-top:4px solid #000; border-bottom:4px solid #000;
+  display:flex; overflow-x:auto;
+  box-shadow: 0 4px 20px rgba(255,215,0,0.25);
+}
+.nav-logo {
+  font-family:'Bangers', cursive;
+  font-size:1.4rem; letter-spacing:.12em;
+  background:#000; color:var(--y);
+  padding:10px 26px;
+  display:flex; align-items:center;
+  flex-shrink:0;
+  text-shadow: 1px 1px 0 rgba(255,215,0,0.3);
+}
+nav a {
+  font-family:'Bangers', cursive;
+  font-size:.7rem; letter-spacing:.14em;
+  text-transform:uppercase;
+  color:#000; text-decoration:none;
+  padding:11px 18px;
+  border-right:2px solid rgba(0,0,0,0.12);
+  white-space:nowrap;
+  display:flex; align-items:center;
+  transition:background .1s, color .1s, letter-spacing .1s;
+}
+nav a:hover { background:#000; color:var(--y); letter-spacing:.18em; }
+
+/* ─── PAGE ─── */
+.page { max-width:900px; margin:0 auto; padding:0 28px; position:relative; z-index:1; }
+
+/* ─── KAPITEL ─── */
+.kap {
+  padding:80px 0 0;
+  opacity:0; transform:translateY(22px) rotate(.3deg);
+  transition:opacity .6s, transform .6s;
+}
+.kap.visible { opacity:1; transform:none; }
+
+.kap-num {
+  font-family:'JetBrains Mono', monospace;
+  font-size:.56rem; letter-spacing:.25em;
+  text-transform:uppercase; color:var(--y3);
+  display:block; margin-bottom:6px;
+}
+
+.kap-title {
+  font-family:'Bangers', cursive;
+  font-size: clamp(2.4rem, 6vw, 4.2rem);
+  color: var(--y);
+  line-height:1;
+  letter-spacing:.05em;
+  text-shadow: 3px 3px 0 rgba(0,0,0,0.6), 0 0 40px rgba(255,215,0,0.08);
+  transform:rotate(-.4deg); display:inline-block;
+}
+
+.kap-rule {
+  border:none;
+  border-top:3px solid rgba(255,215,0,0.18);
+  margin:18px 0 40px;
+  transform:rotate(-0.2deg);
+  position:relative;
+}
+.kap-rule::before {
+  content:'';
+  position:absolute; left:0; top:-3px;
+  width:60px; height:3px;
+  background: var(--y3);
+}
+
+/* ─── SPRAY PAINT SECTION DIVIDERS ─── */
+.kap::before {
+  content: attr(data-spray);
+  font-family:'Bangers', cursive;
+  font-size:9rem;
+  color:rgba(255,215,0,0.025);
+  position:absolute;
+  right:-20px;
+  top:60px;
+  letter-spacing:.1em;
+  pointer-events:none;
+  line-height:1;
+  z-index:-1;
+}
+.kap { position:relative; }
+
+/* ─── PROFIL ─── */
+.profil { display:flex; flex-direction:column; gap:0; }
+.prow {
+  display:flex;
+  border-bottom:1px dashed rgba(255,215,0,0.1);
+  transition:background .1s, transform .1s;
+  position:relative;
+}
+.prow::before {
+  content:'';
+  position:absolute; left:0; top:0; bottom:0; width:0;
+  background:rgba(255,215,0,0.04);
+  transition:width .2s;
+}
+.prow:hover::before { width:100%; }
+.prow:hover { transform:translateX(4px); }
+.pk {
+  font-family:'JetBrains Mono', monospace;
+  font-size:.58rem; letter-spacing:.14em;
+  text-transform:uppercase; color:var(--mut);
+  width:185px; flex-shrink:0;
+  padding:14px 16px 14px 4px;
+  border-right:3px solid rgba(255,215,0,0.12);
+  display:flex; align-items:center;
+}
+.pv {
+  font-size:.88rem; color:var(--w);
+  padding:14px 0 14px 22px;
+  font-weight:400;
+}
+
+/* ─── FLIESSTEXT ─── */
+.ft-block {
+  font-size:.9rem; line-height:2;
+  color:rgba(255,210,50,0.75);
+  padding:28px 32px;
+  background:rgba(255,215,0,0.025);
+  border-left:4px solid rgba(255,215,0,0.35);
+  position:relative;
+  border-radius:0 4px 4px 0;
+}
+.ft-block::before {
+  content:'"';
+  font-family:'Bangers', cursive;
+  font-size:7rem; color:rgba(255,215,0,0.07);
+  position:absolute; top:-16px; left:10px;
+  line-height:1; pointer-events:none;
+}
+.ft-block strong { color:var(--w); font-weight:500; }
+
+/* ─── TAGS ─── */
+.taglist { display:flex; flex-wrap:wrap; gap:10px; margin-top:26px; }
+.tag {
+  font-family:'Bangers', cursive;
+  font-size:.75rem; letter-spacing:.1em; text-transform:uppercase;
+  padding:8px 18px;
+  border:2px solid rgba(255,215,0,0.3);
+  color:rgba(255,215,0,0.85);
+  transition:all .15s;
+  position:relative;
+  overflow:hidden;
+}
+.tag::before {
+  content:'';
+  position:absolute; inset:0;
+  background:linear-gradient(135deg, transparent 40%, rgba(255,215,0,0.06));
+}
+.tag:nth-child(1){transform:rotate(-1.2deg)}
+.tag:nth-child(2){transform:rotate(.7deg)}
+.tag:nth-child(3){transform:rotate(-.5deg)}
+.tag:nth-child(4){transform:rotate(.9deg)}
+.tag:nth-child(5){transform:rotate(-.4deg)}
+.tag:nth-child(6){transform:rotate(.3deg)}
+.tag:hover{
+  background:var(--y); color:#000;
+  border-color:var(--y);
+  transform:rotate(0) scale(1.07) !important;
+  box-shadow:0 0 20px rgba(255,215,0,0.4), 0 0 40px rgba(255,215,0,0.2);
+}
+
+/* ─── RP KARTEN ─── */
+.rp-list { display:flex; flex-direction:column; gap:12px; }
+.rp {
+  display:flex;
+  border:2px solid rgba(255,215,0,0.1);
+  background:rgba(255,215,0,0.018);
+  overflow:hidden;
+  transition:border-color .15s, transform .15s, box-shadow .15s;
+  position:relative;
+}
+.rp::before {
+  content:'';
+  position:absolute; top:0; left:0; right:0; height:1px;
+  background:linear-gradient(90deg, var(--y3), transparent);
+  opacity:0; transition:opacity .15s;
+}
+.rp:hover::before { opacity:1; }
+.rp:hover {
+  border-color:rgba(255,215,0,0.4);
+  transform:translateX(6px);
+  box-shadow: -6px 0 0 var(--y3), 0 0 30px rgba(255,215,0,0.1);
+}
+.rp:nth-child(even) { margin-left:16px; }
+.rp:nth-child(3n) { margin-right:16px; margin-left:0; }
+
+.rp-n {
+  font-family:'Bangers', cursive;
+  font-size:2.6rem; letter-spacing:.04em;
+  background: linear-gradient(160deg, var(--y) 0%, var(--y3) 100%);
+  color:#000;
+  padding:18px 16px;
+  display:flex; align-items:center; justify-content:center;
+  min-width:66px; flex-shrink:0;
+  text-shadow: 1px 1px 0 rgba(0,0,0,0.2);
+}
+.rp-body { padding:18px 26px; }
+.rp-t {
+  font-family:'Bangers', cursive;
+  font-size:1.2rem; letter-spacing:.08em;
+  color:var(--y);
+  margin-bottom:7px;
+  transform:rotate(-.3deg); display:inline-block;
+  text-shadow: 2px 2px 0 rgba(0,0,0,0.5);
+}
+.rp-p {
+  font-size:.82rem; line-height:1.75;
+  color:rgba(255,210,50,0.68);
+}
+
+/* ─── RANG ─── */
+.rang-wrap { display:flex; flex-direction:column; gap:0; }
+.rang-cat {
+  font-family:'Bangers', cursive;
+  font-size:.8rem; letter-spacing:.2em;
+  text-transform:uppercase; color:var(--y3);
+  padding:22px 4px 10px;
+  border-bottom:2px dashed rgba(255,215,0,0.15);
+  margin-bottom:4px;
+  text-shadow: 1px 1px 0 rgba(0,0,0,0.5);
+}
+.rang-cat:first-child { padding-top:0; }
+
+.ri {
+  display:flex; align-items:stretch;
+  border-left:4px solid transparent;
+  background:rgba(255,215,0,0.015);
+  transition:all .12s;
+}
+.ri:hover { border-left-color:var(--y3); background:rgba(255,215,0,0.06); transform:translateX(2px); }
+.ri.top { border-left-color:var(--y); background:rgba(255,215,0,0.06); }
+.ri.rot { border-left-color:#c0392b; background:rgba(192,57,43,0.04); }
+
+.ri-n {
+  font-family:'Bangers', cursive;
+  font-size:1.7rem; letter-spacing:.04em;
+  color:rgba(255,215,0,0.14);
+  width:58px;
+  display:flex; align-items:center; justify-content:center;
+  flex-shrink:0;
+  border-right:1px solid rgba(255,215,0,0.07);
+  padding:10px 0;
+}
+.ri.top .ri-n { color:var(--y); text-shadow: 1px 1px 0 rgba(0,0,0,0.5); }
+.ri.rot .ri-n { color:#c0392b; }
+
+.ri-body { padding:10px 20px; flex:1; display:flex; align-items:center; gap:12px; }
+.ri-name {
+  font-size:.88rem; font-weight:500; color:var(--w);
+  min-width:160px;
+}
+.ri.rot .ri-name { color:#e74c3c; }
+.ri-desc {
+  font-family:'JetBrains Mono', monospace;
+  font-size:.58rem; letter-spacing:.08em;
+  color:var(--mut); margin-left:auto;
+}
+
+/* ─── KRITERIEN ─── */
+.krit { display:flex; flex-direction:column; gap:0; }
+.ki {
+  display:flex; gap:16px; align-items:flex-start;
+  padding:14px 6px;
+  border-bottom:1px dashed rgba(255,215,0,0.1);
+  font-size:.88rem; color:rgba(255,210,50,0.8);
+  line-height:1.5;
+  transition:background .1s, transform .1s;
+  position:relative;
+}
+.ki:hover { background:rgba(255,215,0,0.04); transform:translateX(5px); }
+.ki-arr {
+  font-family:'Bangers', cursive;
+  font-size:1.4rem; color:var(--y);
+  flex-shrink:0; margin-top:-2px;
+  text-shadow: 2px 2px 0 rgba(0,0,0,0.5);
+}
+
+/* ─── LEITFADEN ─── */
+.lf-intro {
+  font-size:.85rem; line-height:1.85;
+  color:rgba(255,210,50,0.7);
+  border-left:4px solid var(--y);
+  padding:16px 22px;
+  margin-bottom:32px;
+  background:rgba(255,215,0,0.025);
+}
+.lf-intro strong { color:var(--w); font-weight:500; }
+
+.qa-list { display:flex; flex-direction:column; gap:4px; }
+.qa {
+  background:var(--card);
+  border:1px solid rgba(255,215,0,0.08);
+  overflow:hidden;
+  transition:border-color .15s, transform .1s;
+}
+.qa:hover { border-color:rgba(255,215,0,0.28); transform:translateX(3px); }
+.qa-q {
+  display:flex; gap:14px; align-items:flex-start;
+  padding:14px 20px;
+  font-size:.82rem; color:var(--w); font-weight:400;
+  border-bottom:1px solid rgba(255,215,0,0.06);
+}
+.qa-badge {
+  font-family:'Bangers', cursive;
+  font-size:.65rem; letter-spacing:.1em;
+  color:#000; background: linear-gradient(135deg, var(--y), var(--y3));
+  padding:4px 10px;
+  flex-shrink:0; margin-top:1px;
+}
+.qa-a {
+  padding:12px 20px; font-size:.78rem;
+  color:rgba(255,210,50,0.65); line-height:1.65;
+}
+.qa-a strong { color:var(--w); font-weight:500; }
+
+.fz-grid {
+  display:grid; grid-template-columns:1fr 1fr;
+  gap:14px; margin-top:10px;
+}
+.fz-card {
+  background:rgba(255,215,0,0.03);
+  border:2px solid rgba(255,215,0,0.12);
+  padding:14px 18px;
+}
+.fz-card h4 {
+  font-family:'Bangers', cursive;
+  font-size:1rem; letter-spacing:.08em;
+  color:var(--y); margin-bottom:10px;
+  text-shadow: 1px 1px 0 rgba(0,0,0,0.5);
+}
+.fz-card ul { list-style:none; }
+.fz-card li {
+  font-size:.74rem; color:rgba(255,210,50,0.6);
+  padding:3px 0 3px 16px; position:relative;
+}
+.fz-card li::before {
+  content:'—'; position:absolute; left:0;
+  color:var(--y3); font-size:.65rem;
+}
+
+.pass-bar {
+  display:flex; align-items:center; gap:22px;
+  background:rgba(255,215,0,0.06);
+  border:2px solid rgba(255,215,0,0.25);
+  padding:18px 24px; margin-top:16px;
+  position:relative; overflow:hidden;
+}
+.pass-bar::before {
+  content:'';
+  position:absolute; left:0; top:0; bottom:0; width:4px;
+  background: linear-gradient(180deg, var(--y), var(--y3));
+}
+.pass-pct {
+  font-family:'Bangers', cursive;
+  font-size:2.4rem; letter-spacing:.04em;
+  color:var(--y); flex-shrink:0;
+  text-shadow: 2px 2px 0 rgba(0,0,0,0.6);
+}
+.pass-bar > div:last-child { font-size:.78rem; color:rgba(255,210,50,0.65); line-height:1.6; }
+
+/* ─── FOOTER ─── */
+footer {
+  margin-top:90px;
+  background: linear-gradient(135deg, var(--y) 0%, var(--y3) 100%);
+  padding:56px 6%;
+  position:relative; overflow:hidden;
+  border-top:5px solid #000;
+  box-shadow: 0 -10px 40px rgba(255,215,0,0.2);
+}
+footer::before {
+  content:'LSV';
+  position:absolute; right:2%; top:50%;
+  transform:translateY(-50%) rotate(-5deg);
+  font-family:'Bangers', cursive;
+  font-size:18rem; color:rgba(0,0,0,0.07);
+  line-height:1; pointer-events:none; letter-spacing:.06em;
+}
+footer::after {
+  content:'';
+  position:absolute; inset:0;
+  background:
+    repeating-linear-gradient(
+      -45deg,transparent,transparent 8px,
+      rgba(0,0,0,0.025) 8px,rgba(0,0,0,0.025) 9px
+    );
+  pointer-events:none;
+}
+.fi { position:relative; z-index:1; }
+.ft-name {
+  font-family:'Bangers', cursive;
+  font-size:clamp(2.5rem,8vw,6.5rem);
+  color:#000; line-height:.82;
+  letter-spacing:.04em;
+  transform:rotate(-.8deg); display:inline-block;
+  margin-bottom:20px;
+  text-shadow: 4px 4px 0 rgba(0,0,0,0.2);
+}
+.ft-name span { color:var(--burn); -webkit-text-stroke:1px rgba(0,0,0,0.35); }
+.ft-meta {
+  font-family:'JetBrains Mono', monospace;
+  font-size:.6rem; letter-spacing:.14em;
+  text-transform:uppercase; color:rgba(0,0,0,0.45);
+  line-height:2.4;
+}
+
+/* ─── SCROLLBAR ─── */
+::-webkit-scrollbar { width:4px; }
+::-webkit-scrollbar-track { background:var(--bg); }
+::-webkit-scrollbar-thumb { background: linear-gradient(var(--y), var(--y3)); }
+
+/* ─── ANIMATED SECTION ENTRY ─── */
+@keyframes slideInGang {
+  from { opacity:0; transform:translateX(-12px) rotate(.5deg); }
+  to   { opacity:1; transform:none; }
+}
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:680px){
+  .hero-inner { grid-template-columns:1fr; }
+  .hero::before { width:100%; transform:none; clip-path:polygon(0 0,100% 0,100% 38%,0 55%); }
+  .ri-desc { display:none; }
+  .rp:nth-child(even),.rp:nth-child(3n){ margin:0; }
+  .fz-grid { grid-template-columns:1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-inner">
+    <div class="hl">
+      <span class="hl-tag">// Grand RP · 2026</span>
+      <div class="hl-gang">
+        LOS<br>SANTOS<br>
+        <b>VAGOS</b>
+      </div>
+      <div class="hl-rule"></div>
+      <div class="hl-sub">Leader Bewerbung</div>
+      <div class="hl-badge">
+        <div class="hl-dot"></div>
+        <span>Bewerbung eingereicht</span>
+      </div>
+    </div>
+    <div class="hr">
+      <span class="hr-eyebrow">Bewerbung als</span>
+      <div class="hr-title">
+        LEADER
+        <em>der Gang</em>
+      </div>
+      <div class="hr-infos">
+        <div class="hri">OOC → <strong>Marc</strong></div>
+        <div class="hri">IC → <strong>Michaell Kalashnikov</strong></div>
+        <div class="hri">Pass → <strong>#243336</strong></div>
+        <div class="hri">Discord → <strong>0xmarcx0</strong></div>
+        <div class="hri">Erfahrung → <strong>~2 Jahre</strong></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">LSV</div>
+  <a href="#about">Über mich</a>
+  <a href="#warum">Warum Leader</a>
+  <a href="#rp">RP Konzept</a>
+  <a href="#qualitaet">Qualitäten</a>
+  <a href="#ranks">Rangkonzept</a>
+  <a href="#beitritt">Beitritt</a>
+  <a href="#leitfaden">Leitfaden</a>
+</nav>
+
+<div class="page">
+
+<!-- 01 ÜBER MICH -->
+<div class="kap" id="about" data-spray="01">
+  <span class="kap-num">// 01</span>
+  <div class="kap-title">Über mich</div>
+  <hr class="kap-rule">
+  <div class="profil">
+    <div class="prow"><div class="pk">Name (OOC)</div><div class="pv">Marc</div></div>
+    <div class="prow"><div class="pk">IC Name</div><div class="pv">Michaell Kalashnikov</div></div>
+    <div class="prow"><div class="pk">Reisepass</div><div class="pv">#243336</div></div>
+    <div class="prow"><div class="pk">Discord</div><div class="pv">0xmarcx0</div></div>
+    <div class="prow"><div class="pk">Erfahrung</div><div class="pv">~2 Jahre auf Grand RP</div></div>
+    <div class="prow" style="align-items:stretch;">
+      <div class="pk" style="align-self:stretch;display:flex;align-items:flex-start;padding-top:14px;">Crime</div>
+      <div style="padding:10px 0 10px 22px;display:flex;flex-direction:column;gap:5px;flex:1;">
+        <div style="display:flex;align-items:center;gap:10px;padding:3px 0;">
+          <span style="font-family:'Bangers',cursive;font-size:.65rem;letter-spacing:.1em;color:#000;background:linear-gradient(135deg,#FFD700,#FFA500);padding:3px 10px;flex-shrink:0;white-space:nowrap;">VIZE</span>
+          <span style="font-size:.85rem;color:var(--w);">Letzter Vize · Los Santos Vagos</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;padding:3px 0;">
+          <span style="font-family:'Bangers',cursive;font-size:.65rem;letter-spacing:.1em;color:#a855f7;background:rgba(168,85,247,0.14);padding:3px 10px;flex-shrink:0;white-space:nowrap;">RANG 10</span>
+          <span style="font-size:.85rem;color:var(--w);">Ballas</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;padding:3px 0;">
+          <span style="font-family:'Bangers',cursive;font-size:.65rem;letter-spacing:.1em;color:#38bdf8;background:rgba(56,189,248,0.14);padding:3px 10px;flex-shrink:0;white-space:nowrap;">RANG 10</span>
+          <span style="font-size:.85rem;color:var(--w);">Marabunta Grande</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;padding:3px 0;">
+          <span style="font-family:'Bangers',cursive;font-size:.65rem;letter-spacing:.1em;color:#ef4444;background:rgba(239,68,68,0.14);padding:3px 10px;flex-shrink:0;white-space:nowrap;">RANG 10</span>
+          <span style="font-size:.85rem;color:var(--w);">Bloods</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;padding:3px 0;">
+          <span style="font-family:'Bangers',cursive;font-size:.65rem;letter-spacing:.1em;color:#4ade80;background:rgba(74,222,128,0.14);padding:3px 10px;flex-shrink:0;white-space:nowrap;">RANG 10</span>
+          <span style="font-size:.85rem;color:var(--w);">Grove Street Families</span>
+        </div>
+      </div>
+    </div>
+    <div class="prow" style="align-items:stretch;">
+      <div class="pk" style="align-self:stretch;display:flex;align-items:flex-start;padding-top:14px;">State</div>
+      <div style="padding:10px 0 10px 22px;display:flex;flex-direction:column;gap:5px;flex:1;">
+        <div style="display:flex;align-items:center;gap:10px;padding:3px 0;">
+          <span style="font-family:'Bangers',cursive;font-size:.65rem;letter-spacing:.1em;color:#4a9eff;background:rgba(74,158,255,0.12);padding:3px 10px;flex-shrink:0;white-space:nowrap;">RANG 16</span>
+          <span style="font-size:.85rem;color:var(--w);">Nationale Garde (NG)</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;padding:3px 0;">
+          <span style="font-family:'Bangers',cursive;font-size:.65rem;letter-spacing:.1em;color:#4a9eff;background:rgba(74,158,255,0.12);padding:3px 10px;flex-shrink:0;white-space:nowrap;">RANG 12</span>
+          <span style="font-size:.85rem;color:var(--w);">USSS</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;padding:3px 0;">
+          <span style="font-family:'Bangers',cursive;font-size:.65rem;letter-spacing:.1em;color:#4a9eff;background:rgba(74,158,255,0.12);padding:3px 10px;flex-shrink:0;white-space:nowrap;">RANG 23</span>
+          <span style="font-size:.85rem;color:var(--w);">SAHP</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;padding:3px 0;">
+          <span style="font-family:'Bangers',cursive;font-size:.65rem;letter-spacing:.1em;color:#4a9eff;background:rgba(74,158,255,0.12);padding:3px 10px;flex-shrink:0;white-space:nowrap;">RANG 13</span>
+          <span style="font-size:.85rem;color:var(--w);">LSPD</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;padding:3px 0;">
+          <span style="font-family:'Bangers',cursive;font-size:.65rem;letter-spacing:.1em;color:#4a9eff;background:rgba(74,158,255,0.12);padding:3px 10px;flex-shrink:0;white-space:nowrap;">RANG 12</span>
+          <span style="font-size:.85rem;color:var(--w);">EMS</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="taglist">
+    <span class="tag">Crime RP</span>
+    <span class="tag">Vize-Leader LSV</span>
+    <span class="tag">NG Erfahrung</span>
+    <span class="tag">State Ränge</span>
+    <span class="tag">Events</span>
+    <span class="tag">Führung</span>
+  </div>
+</div>
+
+<!-- 02 WARUM LEADER -->
+<div class="kap" id="warum" data-spray="02">
+  <span class="kap-num">// 02</span>
+  <div class="kap-title">Warum ich Leader werden will</div>
+  <hr class="kap-rule">
+  <div class="ft-block">
+    Ich hab oft versucht Leader zu werden bei Crime Orgas — dabei Fehler gemacht, die ich jetzt korrigieren will.
+    In meiner Zeit als High Rank in Crime und State hab ich <strong>starke Führungsstärke</strong> bewiesen.
+    Mein Ziel: die Vagos zur stärksten und präsentesten Gang auf Grand RP machen.
+    Als Leader will ich eine Gang führen, die <strong>sich bis zum Ende hält</strong> und als positiver
+    Teil der Grand-Geschichte in Erinnerung bleibt. Jedes Mitglied soll seine Stärken einbringen können
+    und sich auf die anderen verlassen dürfen — das sichert den Fortbestand der Gang.
+  </div>
+  <div class="taglist">
+    <span class="tag">💛 Zusammenhalt</span>
+    <span class="tag">📈 Wachstum</span>
+    <span class="tag">🏴 Ghetto-Präsenz</span>
+    <span class="tag">💪 Führung</span>
+    <span class="tag">🤝 Respekt</span>
+  </div>
+</div>
+
+<!-- 03 RP KONZEPT -->
+<div class="kap" id="rp" data-spray="03">
+  <span class="kap-num">// 03</span>
+  <div class="kap-title">RP Verbesserungen</div>
+  <hr class="kap-rule">
+  <div class="rp-list">
+    <div class="rp">
+      <div class="rp-n">01</div>
+      <div class="rp-body">
+        <div class="rp-t">Aktivität gegen die NG</div>
+        <div class="rp-p">Benson klauen und überfallen wird essenziell. FZ-Raids auch in Absprache mit anderen Gangs gemeinsam durchführen.</div>
+      </div>
+    </div>
+    <div class="rp">
+      <div class="rp-n">02</div>
+      <div class="rp-body">
+        <div class="rp-t">Präsenz im Ghetto</div>
+        <div class="rp-p">Aktiveres Zinken, gutes Crime RP, mehr Sprayen. Faire Auszahlungen bei Clands — wir sollen täglich spürbar sein.</div>
+      </div>
+    </div>
+    <div class="rp">
+      <div class="rp-n">03</div>
+      <div class="rp-body">
+        <div class="rp-t">Ammu-Robs & Shop-Robs mit RP</div>
+        <div class="rp-p">Kreatives Shop-RP als Abwechslung (z.B. Bauarbeiter RP) — damit erkenne ich, wer wirklich RP spielen will.</div>
+      </div>
+    </div>
+    <div class="rp">
+      <div class="rp-n">04</div>
+      <div class="rp-body">
+        <div class="rp-t">Strengere Aufnahme</div>
+        <div class="rp-p">Selektives Filtern der Member fördert faires RP. Aktivität und Qualität sind Pflicht, nicht optional.</div>
+      </div>
+    </div>
+    <div class="rp">
+      <div class="rp-n">05</div>
+      <div class="rp-body">
+        <div class="rp-t">Events & Giveaways</div>
+        <div class="rp-p">Car Meets, Deathmatches und interne Events um Spieler anzuregen. Giveaways für besonderes Engagement.</div>
+      </div>
+    </div>
+    <div class="rp">
+      <div class="rp-n">06</div>
+      <div class="rp-body">
+        <div class="rp-t">Strukturierte Hierarchie</div>
+        <div class="rp-p">Klare Zuständigkeiten — jedes Mitglied weiß, wen es bei Problemen ansprechen soll. Kein Rechte-Abuse.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 04 QUALITÄTEN -->
+<div class="kap" id="qualitaet" data-spray="04">
+  <span class="kap-num">// 04</span>
+  <div class="kap-title">Was mich als Leader auszeichnet</div>
+  <hr class="kap-rule">
+  <div class="ft-block">
+    Was mich als Leader auszeichnet ist vor allem <strong>meine Ruhe und mein Organisationstalent</strong>.
+    Als High Rank in Crime und State hab ich gelernt, in stressigen Situationen einen kühlen Kopf zu bewahren
+    und keine unnötigen Eskalationen zu verursachen.
+    Ich fördere aktiv das RP und weiß, wann eine weitere Crime in den FZ-Raid passt.
+    <strong>Jedes Mitglied soll spüren, dass es wichtig ist</strong> — ehrlich, aber immer respektvoll.
+    Gemeinsam mit meinen Vizen und den Membern will ich die Gang aufbauen und ihr volles Potenzial entfalten.
+  </div>
+</div>
+
+<!-- 05 RANGKONZEPT -->
+<div class="kap" id="ranks" data-spray="05">
+  <span class="kap-num">// 05</span>
+  <div class="kap-title">Rangkonzept</div>
+  <hr class="kap-rule">
+  <div class="rang-wrap">
+    <div class="rang-cat">Leaderschaft</div>
+    <div class="ri top"><div class="ri-n">12</div><div class="ri-body"><div class="ri-name">El Patron</div><div class="ri-desc">Leader der Org</div></div></div>
+    <div class="ri top"><div class="ri-n">11</div><div class="ri-body"><div class="ri-name">El Capitan</div><div class="ri-desc">Vize · Rechte Hand</div></div></div>
+    <div class="ri"><div class="ri-n">10</div><div class="ri-body"><div class="ri-name">El Cheffe</div><div class="ri-desc">Ausbildung · Beschwerden</div></div></div>
+
+    <div class="rang-cat">Ausbilder & Turfer</div>
+    <div class="ri"><div class="ri-n">09</div><div class="ri-body"><div class="ri-name">Instructor</div><div class="ri-desc">Ausbilder</div></div></div>
+    <div class="ri"><div class="ri-n">08</div><div class="ri-body"><div class="ri-name">Turf Lead</div><div class="ri-desc">Leitet das Turf-Team</div></div></div>
+    <div class="ri"><div class="ri-n">07</div><div class="ri-body"><div class="ri-name">Turfer</div><div class="ri-desc">Zuständig für Turfs</div></div></div>
+
+    <div class="rang-cat">Mitglieder</div>
+    <div class="ri"><div class="ri-n">06</div><div class="ri-body"><div class="ri-name">Hermano</div><div class="ri-desc">Vollmitglied · Zink-Rechte</div></div></div>
+    <div class="ri"><div class="ri-n">05</div><div class="ri-body"><div class="ri-name">Si-Caro</div><div class="ri-desc">Aufstrebend</div></div></div>
+    <div class="ri"><div class="ri-n">04</div><div class="ri-body"><div class="ri-name">Chico</div><div class="ri-desc">Treues Mitglied</div></div></div>
+    <div class="ri"><div class="ri-n">03</div><div class="ri-body"><div class="ri-name">Guerrero</div><div class="ri-desc">Normales Mitglied</div></div></div>
+    <div class="ri"><div class="ri-n">02</div><div class="ri-body"><div class="ri-name">Amigo</div><div class="ri-desc">Neuling</div></div></div>
+
+    <div class="rang-cat">Strafrang</div>
+    <div class="ri rot"><div class="ri-n">01</div><div class="ri-body"><div class="ri-name">Snitch</div><div class="ri-desc">Sanktionsrang</div></div></div>
+  </div>
+</div>
+
+<!-- 06 BEITRITT -->
+<div class="kap" id="beitritt" data-spray="06">
+  <span class="kap-num">// 06</span>
+  <div class="kap-title">Beitrittskriterien</div>
+  <hr class="kap-rule">
+  <div class="krit">
+    <div class="ki"><span class="ki-arr">→</span>Mindestens Visum Stufe 5</div>
+    <div class="ki"><span class="ki-arr">→</span>Kenntnisse über das Regelwerk</div>
+    <div class="ki"><span class="ki-arr">→</span>Geistige Reife von 15+</div>
+    <div class="ki"><span class="ki-arr">→</span>Aktivität und Interesse an der Orga</div>
+    <div class="ki"><span class="ki-arr">→</span>Ausführliches Gespräch mit Rang 9 oder höher</div>
+    <div class="ki"><span class="ki-arr">→</span>Mindestens 80% beim Regelwerk-Test</div>
+  </div>
+</div>
+
+<!-- 07 LEITFADEN -->
+<div class="kap" id="leitfaden" data-spray="07">
+  <span class="kap-num">// 07</span>
+  <div class="kap-title">Ausbildungsleitfaden</div>
+  <hr class="kap-rule">
+  <div class="lf-intro">
+    Zuerst den Reisepass anfordern. Visum unter 5 → wegschicken. Über 5 → Fragen stellen.
+    Abnahme nur durch <strong>Rang 9 oder höher</strong>. Bewerber muss mindestens <strong>80%</strong> richtig beantworten.
+  </div>
+  <div class="qa-list">
+    <div class="qa">
+      <div class="qa-q"><span class="qa-badge">F01</span>Nenne 4 offizielle Greenzones / 2–4 inoffizielle Greenzones.</div>
+      <div class="qa-a"><strong>Offiziell:</strong> Strandmarkt, Staats-HQs, Anfänger-Jobs, Casino, Post<br><strong>Inoffiziell:</strong> 24/7, Schwarzmarkt, Parkplätze, Geldautomaten</div>
+    </div>
+    <div class="qa">
+      <div class="qa-q"><span class="qa-badge">F02</span>Du wachst im MD auf — wie lange darfst du dich deinem Todesort nicht nähern?</div>
+      <div class="qa-a"><strong>15 Minuten.</strong></div>
+    </div>
+    <div class="qa">
+      <div class="qa-q"><span class="qa-badge">F03</span>Du wirst von der Polizei verfolgt / hattest eine Schießerei im Ghetto — nach welcher Zeit darfst du das HQ wieder betreten?</div>
+      <div class="qa-a"><strong>5 Minuten.</strong></div>
+    </div>
+    <div class="qa">
+      <div class="qa-q"><span class="qa-badge">F04</span>Ein Gangmitglied liegt bewusstlos mit viel Bargeld und einer Heavy Sniper am Boden — du findest es als Erster. Wie handelst du?</div>
+      <div class="qa-a"><strong>Aufheben oder Verstärkung rufen.</strong> Wichtig: <strong style="color:#e74c3c;">NICHT Mercykillen!</strong></div>
+    </div>
+    <div class="qa">
+      <div class="qa-q"><span class="qa-badge">F05</span>Was ist beim Wiederbeleben zu beachten?</div>
+      <div class="qa-a"><strong style="color:#e74c3c;">Nicht unter Beschuss wiederbeleben!</strong></div>
+    </div>
+    <div class="qa">
+      <div class="qa-q"><span class="qa-badge">F06</span>Wie lange musst du deine POV abrufbereit haben?</div>
+      <div class="qa-a">Jedes Mitglied muss seine POV für <strong>48 Stunden</strong> behalten.</div>
+    </div>
+    <div class="qa">
+      <div class="qa-q"><span class="qa-badge">F07</span>Welche Dinge sind im HQ verboten?</div>
+      <div class="qa-a">Gangmitglieder im HQ <strong>verletzen, töten oder ausrauben</strong> ist verboten.</div>
+    </div>
+    <div class="qa">
+      <div class="qa-q"><span class="qa-badge">F08</span>Was darf man beim FZ und BS nicht machen?</div>
+      <div class="qa-a">
+        <div class="fz-grid">
+          <div class="fz-card">
+            <h4>Fort Zancudo</h4>
+            <ul><li>LMG</li><li>Sniper</li><li>Tazer</li><li>Highground</li></ul>
+          </div>
+          <div class="fz-card">
+            <h4>Bankraub (BS)</h4>
+            <ul><li>LMG</li><li>Sniper</li><li>Tazer</li><li>Wasser vor Event-Beginn betreten</li></ul>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="qa">
+      <div class="qa-q"><span class="qa-badge">F09</span>Darf man in Handschellen den IC T-Funk nutzen?</div>
+      <div class="qa-a"><strong style="color:#e74c3c;">Nein.</strong></div>
+    </div>
+    <div class="qa">
+      <div class="qa-q"><span class="qa-badge">F10</span>Wie reagiert man, wenn man gezinkt wird?</div>
+      <div class="qa-a"><strong>Kein PDA</strong> · <strong>Kein Funk</strong> · <strong>Kein T-Chat</strong> · <strong>Kein CL</strong></div>
+    </div>
+  </div>
+  <div class="pass-bar">
+    <div class="pass-pct">80%</div>
+    <div>Bewerber müssen mindestens 80% richtig beantworten. Nicht erfüllt → nächsten Tag verweisen und Eintrag im Discord.</div>
+  </div>
+</div>
+
+</div><!-- /page -->
+
+<!-- FOOTER -->
+<footer>
+  <div class="fi">
+    <div class="ft-name">Los Santos<br><span>Vagos</span></div>
+    <div class="ft-meta">
+      Bewerbung · Marc · Michaell Kalashnikov<br>
+      Pass #243336 · Discord 0xmarcx0<br>
+      Vagos for life. 💀
+    </div>
+  </div>
+</footer>
+
+<script>
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.05 });
+document.querySelectorAll('.kap').forEach(k => obs.observe(k));
+</script>
+</body>
+</html>
